@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una carta para ti</title>
+<meta name="claude:search" content="Carta interactiva en un sobre con sello. Se toca para abrirlo y la carta se escribe poco a poco sobre papel claro con fondo azul noche.">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+body{margin:0;min-height:90vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 20%,#5b2150,#16213f 70%) fixed #16213f;color:#f1ead9;font:20px/1.8 Gloock,serif}
+@keyframes late{50%{scale:1.04}}
+@keyframes cae{to{transform:translateY(110vh) rotate(360deg)}}
+.petalo{position:fixed;top:-5vh;pointer-events:none;color:#ff8fa8;animation:cae linear forwards}
+button.sig{font:18px Gloock,serif;background:#9d2f3c;color:#fff;border:0;border-radius:99px;padding:10px 24px;margin-top:18px;cursor:pointer}
+#sobre{animation:late 1.6s infinite;box-shadow:0 0 45px #ff8fa866;position:relative;width:min(100%,340px);aspect-ratio:3/2;border:0;border-radius:10px;background:#e8dcc0;cursor:pointer;padding:0;overflow:hidden}
+#sobre::before{content:"";position:absolute;inset:0;background:#d8c8a4;clip-path:polygon(0 0,100% 0,50% 58%)}
+#sobre span{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#9d2f3c;color:#fff;display:grid;place-items:center;font-size:30px}
+article{width:min(100%,30rem);background:#f6f0e1;color:#2a2438;border-radius:10px;padding:32px 26px}
+[hidden]{display:none!important}
+p{margin:0 0 1rem}
+#txt{min-height:11em}
+.firma{text-align:right;margin:0}
+</style>
+</head>
+<body>
+<main style="display:contents">
+<button id="sobre" aria-label="Abrir la carta"><span>♥</span></button>
+<article id="carta" hidden>
+<p>Para ti</p>
+<p id="txt"></p>
+<p class="firma" id="firma" hidden>Jesús</p>
+<button class="sig" id="sig" hidden>Seguir leyendo</button>
+</article>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const paginas=[
+'Hay cosas que no quería seguir guardándome, así que te las escribo aquí, con calma.',
+'Extraño tus lindos apodos, tu cariño, tu personalidad. Extraño esa forma tan tuya de hacer especial un día cualquiera.',
+'Reconozco que me equivoqué al hacer mis tonterías y me arrepiento. No quiero ponerte excusas.',
+'Me voy a esforzar. Voy a poner de mi parte cada día para cambiar, por ti.',
+'No quiero que se quede en palabras, quiero que lo veas en lo que hago.',
+'Te pido que regreses, sobre el tiempo, sabes que daré todo por recuperarte.',
+'Sabes que no te dejaré sola en esta decisión. Decidas lo que decidas, gracias por leerme hasta aquí.'];
+let n=0,k;
+function pagina(){$('txt').textContent='';$('sig').hidden=true;let i=0;const t=paginas[n];
+ k=setInterval(()=>{$('txt').textContent=t.slice(0,++i);if(i>=t.length){clearInterval(k);
+  const fin=n===paginas.length-1;$('firma').hidden=!fin;$('sig').hidden=false;$('sig').textContent=fin?'Leer otra vez':'Seguir leyendo';}},45);}
+$('sig').onclick=()=>{n=(n+1)%paginas.length;$('firma').hidden=true;pagina();};
+$('sobre').onclick=()=>{$('sobre').hidden=true;$('carta').hidden=false;pagina();};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const p=document.createElement('span');p.className='petalo';p.textContent=Math.random()<.5?'♥':'❀';
+ p.style.left=Math.random()*95+'vw';p.style.fontSize=12+Math.random()*16+'px';p.style.animationDuration=6+Math.random()*5+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),11000);},450);
+</script>
+</body>
+</html>
